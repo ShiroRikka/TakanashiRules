@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "360-ziyuan",
+      "name": "360 资源",
+      "api": "https://360zyzz.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "aidan-yingshi",
+      "name": "艾旦影视",
+      "api": "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "aiqiyi",
+      "name": "爱奇艺",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "baiduyun-zy",
+      "name": "百度云zy",
+      "api": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "baofeng-ziyuan",
+      "name": "暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "dianying-tiantang",
+      "name": "电影天堂",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "douban-ziyuan",
+      "name": "豆瓣资源",
+      "api": "https://caiji.dbzy5.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "feifan-ziyuan",
+      "name": "非凡资源",
+      "api": "https://api.ffzyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "guangsu-ziyuan",
+      "name": "光速资源",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "haohua-ziyuan",
+      "name": "豪华资源",
+      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "hongniu-ziyuan",
+      "name": "红牛资源",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "ikun-ziyuan",
+      "name": "iKun资源",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "jinying-dianbo",
+      "name": "金鹰点播",
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "jisu-ziyuan",
+      "name": "极速资源",
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "liangzi-ziyuan",
+      "name": "量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "maotai-ziyuan",
+      "name": "茅台资源",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "maoyan-ziyuan",
+      "name": "猫眼资源",
+      "api": "https://api.maoyanapi.top/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "modu-dongman",
+      "name": "魔都动漫",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "modu-ziyuan",
+      "name": "魔都资源",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "piaoling-ziyuan",
+      "name": "飘零资源",
+      "api": "https://p2100.net/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "ruyi-ziyuan",
+      "name": "如意资源",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "subo-ziyuan",
+      "name": "速播资源",
+      "api": "https://subocaiji.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "uku-yingshi",
+      "name": "U酷影视",
+      "api": "https://api.ukuapi88.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "wangwang-ziyuan",
+      "name": "旺旺资源",
+      "api": "https://api.wwzy.tv/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "wolong-ziyuan",
+      "name": "卧龙资源",
+      "api": "https://wolongzyw.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "wujin-ziyuan",
+      "name": "无尽资源",
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "xinlang-ziyuan",
+      "name": "新浪资源",
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    },
+    {
+      "id": "zuida-ziyuan",
+      "name": "最大资源",
+      "api": "https://api.zuidapi.com/api.php/provide/vod",
+      "version": 1,
+      "author": "",
+      "lastUpdate": "2026-12-18"
+    }
+  ],
+  "deprecated": []
+}

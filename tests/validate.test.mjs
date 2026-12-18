@@ -87,7 +87,9 @@ test('rejects missing required fields', () => {
 });
 
 test('id validation: pattern, 40-char limit and file name equality', () => {
-  const invalidIds = ['Example-zy', 'example_zy', 'example.zy', '-example', 'example-zy-', 'example zy', '', 'a'.repeat(41), '规则'];
+  // trailing hyphen is allowed by the published pattern (^[a-z0-9][a-z0-9-]*$)
+  assert.deepEqual(validateRuleObject(rule({ id: 'example-zy-' }), { fileName: 'example-zy-.json' }).errors, []);
+  const invalidIds = ['Example-zy', 'example_zy', 'example.zy', '-example', 'example zy', '', 'a'.repeat(41), '规则'];
   for (const id of invalidIds) {
     const result = validateRuleObject(rule({ id }), { fileName: `${id}.json` });
     assert.ok(result.errors.some((error) => error.includes('"id"')), `expected id error for ${JSON.stringify(id)}: ${messages(result)}`);
@@ -380,11 +382,14 @@ test('content changes require a strictly greater version; version may not decrea
     result = validateRepo({ root: dir, baseRef: 'HEAD' });
     assert.deepEqual(result.errors, []);
 
-    // api-only changes also count as content changes
-    writeJson(dir, 'example-zy.json', rule({ name: '示例资源二', api: 'https://example.org/api.php/provide/vod', version: 3 }));
+    // api-only changes also count as content changes (compared to base version 2)
+    writeJson(dir, 'example-zy.json', rule({ name: '示例资源二', api: 'https://example.org/api.php/provide/vod', version: 2 }));
     result = validateRepo({ root: dir, baseRef: 'HEAD' });
     assert.equal(result.ok, false);
-    assert.ok(result.errors.some((error) => /content changed without increasing "version"/.test(error)), result.errors.join('\n'));
+    assert.ok(
+      result.errors.some((error) => /content changed without increasing "version" \(base version 2, new version 2\)/.test(error)),
+      result.errors.join('\n'),
+    );
   } finally {
     removeDir(dir);
   }

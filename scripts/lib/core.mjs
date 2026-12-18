@@ -182,7 +182,8 @@ export function validateRuleApi(api) {
   try {
     url = new URL(api);
   } catch {
-    return ['"api" must be a valid URL'];
+    errors.push('"api" must be a valid URL');
+    return errors;
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') errors.push('"api" must use the http or https scheme');
   if (url.hostname === '') errors.push('"api" must have a non-empty host');

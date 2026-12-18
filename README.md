@@ -48,6 +48,38 @@ App（Takanashi）先从规则仓库基址读取 `index.json`，再按 `<base>/<
 以下表格由 `scripts/generate.mjs` 根据根目录规则文件与 `deprecated/` 自动生成，**请勿手工修改**；贡献流程见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。
 
 <!-- RULES:START -->
+<!-- 本区域由 `scripts/generate.mjs` 自动生成，请勿手工修改。 -->
+
+| 规则标识 | 名称 | 作者 | 版本 | 最近更新 | API 主机 |
+| --- | --- | --- | --- | --- | --- |
+| [`360-ziyuan`](./360-ziyuan.json) | 360 资源 | — | 1 | 2026-12-18 | 360zyzz.com |
+| [`aidan-yingshi`](./aidan-yingshi.json) | 艾旦影视 | — | 1 | 2026-12-18 | pz.v88.qzz.io |
+| [`aiqiyi`](./aiqiyi.json) | 爱奇艺 | — | 1 | 2026-12-18 | iqiyizyapi.com |
+| [`baiduyun-zy`](./baiduyun-zy.json) | 百度云zy | — | 1 | 2026-12-18 | pz.v88.qzz.io |
+| [`baofeng-ziyuan`](./baofeng-ziyuan.json) | 暴风资源 | — | 1 | 2026-12-18 | bfzyapi.com |
+| [`dianying-tiantang`](./dianying-tiantang.json) | 电影天堂 | — | 1 | 2026-12-18 | caiji.dyttzyapi.com |
+| [`douban-ziyuan`](./douban-ziyuan.json) | 豆瓣资源 | — | 1 | 2026-12-18 | caiji.dbzy5.com |
+| [`feifan-ziyuan`](./feifan-ziyuan.json) | 非凡资源 | — | 1 | 2026-12-18 | api.ffzyapi.com |
+| [`guangsu-ziyuan`](./guangsu-ziyuan.json) | 光速资源 | — | 1 | 2026-12-18 | api.guangsuapi.com |
+| [`haohua-ziyuan`](./haohua-ziyuan.json) | 豪华资源 | — | 1 | 2026-12-18 | hhzyapi.com |
+| [`hongniu-ziyuan`](./hongniu-ziyuan.json) | 红牛资源 | — | 1 | 2026-12-18 | www.hongniuzy2.com |
+| [`ikun-ziyuan`](./ikun-ziyuan.json) | iKun资源 | — | 1 | 2026-12-18 | ikunzyapi.com |
+| [`jinying-dianbo`](./jinying-dianbo.json) | 金鹰点播 | — | 1 | 2026-12-18 | jyzyapi.com |
+| [`jisu-ziyuan`](./jisu-ziyuan.json) | 极速资源 | — | 1 | 2026-12-18 | jszyapi.com |
+| [`liangzi-ziyuan`](./liangzi-ziyuan.json) | 量子资源 | — | 1 | 2026-12-18 | cj.lzcaiji.com |
+| [`maotai-ziyuan`](./maotai-ziyuan.json) | 茅台资源 | — | 1 | 2026-12-18 | caiji.maotaizy.cc |
+| [`maoyan-ziyuan`](./maoyan-ziyuan.json) | 猫眼资源 | — | 1 | 2026-12-18 | api.maoyanapi.top |
+| [`modu-dongman`](./modu-dongman.json) | 魔都动漫 | — | 1 | 2026-12-18 | caiji.moduapi.cc |
+| [`modu-ziyuan`](./modu-ziyuan.json) | 魔都资源 | — | 1 | 2026-12-18 | www.mdzyapi.com |
+| [`piaoling-ziyuan`](./piaoling-ziyuan.json) | 飘零资源 | — | 1 | 2026-12-18 | p2100.net |
+| [`ruyi-ziyuan`](./ruyi-ziyuan.json) | 如意资源 | — | 1 | 2026-12-18 | cj.rycjapi.com |
+| [`subo-ziyuan`](./subo-ziyuan.json) | 速播资源 | — | 1 | 2026-12-18 | subocaiji.com |
+| [`uku-yingshi`](./uku-yingshi.json) | U酷影视 | — | 1 | 2026-12-18 | api.ukuapi88.com |
+| [`wangwang-ziyuan`](./wangwang-ziyuan.json) | 旺旺资源 | — | 1 | 2026-12-18 | api.wwzy.tv |
+| [`wolong-ziyuan`](./wolong-ziyuan.json) | 卧龙资源 | — | 1 | 2026-12-18 | wolongzyw.com |
+| [`wujin-ziyuan`](./wujin-ziyuan.json) | 无尽资源 | — | 1 | 2026-12-18 | api.wujinapi.me |
+| [`xinlang-ziyuan`](./xinlang-ziyuan.json) | 新浪资源 | — | 1 | 2026-12-18 | api.xinlangapi.com |
+| [`zuida-ziyuan`](./zuida-ziyuan.json) | 最大资源 | — | 1 | 2026-12-18 | api.zuidapi.com |
 <!-- RULES:END -->
 
 ## 贡献与治理
