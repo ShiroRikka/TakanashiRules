@@ -1,0 +1,6 @@
+{
+  "id": "maoyan-ziyuan",
+  "name": "猫眼资源",
+  "api": "https://api.maoyanapi.top/api.php/provide/vod",
+  "version": 1
+}

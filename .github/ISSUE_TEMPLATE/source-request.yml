@@ -1,0 +1,68 @@
+name: 申请收录新源
+description: 申请将一个第三方公开采集站 API 收录进 TakanashiRules（请先阅读 CONTRIBUTING.md）
+title: "[新源申请] "
+labels:
+  - source-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢申请新源！本仓库**仅收录第三方公开采集站的 API 地址与元数据**，不托管、不分发任何影视内容。
+        提交本申请即表示你同意所提交内容以 [MIT 许可](https://github.com/ShiroRikka/TakanashiRules/blob/main/LICENSE) 贡献到本仓库；请确认该源为**非成人源**，且你已阅读 [CONTRIBUTING.md](https://github.com/ShiroRikka/TakanashiRules/blob/main/CONTRIBUTING.md)。
+        正式入库以 Pull Request 为准；CI 全程离线，不联网探测源。
+  - type: input
+    id: source-name
+    attributes:
+      label: 源名称
+      description: 展示名称（不含 emoji 与首尾 `-` / `·`，1–30 字符）
+      placeholder: 示例资源
+    validations:
+      required: true
+  - type: input
+    id: source-api
+    attributes:
+      label: API 地址
+      description: 完整采集接口地址，以 http:// 或 https:// 开头（含路径与查询串，`?url=` 代理包装请原样填写）
+      placeholder: https://example.com/api.php/provide/vod
+    validations:
+      required: true
+  - type: input
+    id: source-homepage
+    attributes:
+      label: 来源 / 源站主页
+      description: 源站主页，或你获知该源的公开渠道
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: suggested-id
+    attributes:
+      label: 建议规则标识（可选）
+      description: 小写字母、数字与连字符组成的 kebab-case，≤40 字符，须与现有及已下架规则不重复
+  - type: dropdown
+    id: self-tested
+    attributes:
+      label: 你是否已自测该源的搜索与详情可用？
+      options:
+        - 搜索与详情均已自测可用
+        - 仅自测搜索可用
+        - 仅自测详情可用
+        - 尚未自测
+    validations:
+      required: true
+  - type: textarea
+    id: self-test-notes
+    attributes:
+      label: 自测信息（可选）
+      description: 搜索词与返回条数、详情 / 选集是否可播、核查日期等（不强制，CI 不联网）
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 确认事项
+      options:
+        - label: 该源为非成人源（不含色情 / 低俗内容）
+          required: true
+        - label: 该 API 与仓库现有规则的 api 不重复（比较时忽略 scheme / host 大小写与末尾 /）
+          required: true
+        - label: 我有权提交该源，并同意所提交内容以 MIT 许可贡献到本仓库
+          required: true

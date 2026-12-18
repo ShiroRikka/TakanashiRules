@@ -1,0 +1,6 @@
+{
+  "id": "dianying-tiantang",
+  "name": "电影天堂",
+  "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+  "version": 1
+}

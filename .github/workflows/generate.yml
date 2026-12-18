@@ -1,0 +1,86 @@
+name: Generate index and README
+
+# After changes land on main, deterministically regenerate index.json and the
+# README generated region and commit them as github-actions[bot].
+# Runs are serialized; pushes are retried on a rebase loop.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "*.json"
+      - "deprecated/**"
+      - "README.md"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/generate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-main
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Regenerate index.json and README tables
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history is required: each rule's lastUpdate is the UTC date of
+          # its most recent git commit (a shallow clone would lose that history).
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate rules and generated files
+        run: |
+          node --test
+          node scripts/validate.mjs
+
+      - name: Generate index.json and README tables
+        run: node scripts/generate.mjs
+
+      - name: Commit generated files as bot
+        shell: bash
+        run: |
+          if git diff --quiet -- index.json README.md; then
+            echo "Generated files are already up to date; nothing to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json README.md
+          git commit -m "chore: regenerate index.json and README tables"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed generated files on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push failed on attempt ${attempt}; rebasing on origin/main and retrying."
+            if ! git pull --rebase origin main; then
+              git rebase --abort 2>/dev/null || true
+              echo "Rebase failed on attempt ${attempt}; regenerating and retrying."
+              node scripts/generate.mjs
+              if git diff --quiet -- index.json README.md; then
+                echo "Nothing left to commit after regeneration."
+                exit 0
+              fi
+              git add index.json README.md
+              git commit -m "chore: regenerate index.json and README tables"
+            fi
+            sleep 3
+          done
+
+          echo "Failed to push generated files after 3 attempts." >&2
+          exit 1

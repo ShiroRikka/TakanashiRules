@@ -1,0 +1,16 @@
+{
+  "name": "takanashi-rules",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Takanashi 的独立规则仓库：规则文件契约、离线校验与确定性生成脚本（零依赖）",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "generate": "node scripts/generate.mjs"
+  }
+}

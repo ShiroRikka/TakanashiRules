@@ -1,0 +1,42 @@
+name: Validate rules
+
+# Offline pull-request validation: schema, file names, field rules, API
+# de-duplication, version bumps against the PR base commit, and generated
+# files (index.json / README generated region). No network probes of sources.
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Offline validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history is required for HEAD^ / base comparisons and per-file
+          # lastUpdate dates.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run offline tests
+        run: node --test
+
+      - name: Validate rules against PR base
+        env:
+          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/validate.mjs

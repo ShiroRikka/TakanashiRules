@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ShiroRikka/TakanashiRules/main/schema/rule.schema.json",
+  "title": "TakanashiRules rule file (v1)",
+  "description": "A single active rule, stored at the repository root as <id>.json. Exactly one JSON object per file.",
+  "$comment": "This schema mirrors scripts/validate.mjs for documentation. JSON Schema patterns are ECMA-262 without the Unicode flag, so the \\p{Extended_Pictographic} emoji check and the URL host / userinfo parsing done by the validator cannot be expressed completely here; scripts/validate.mjs is authoritative.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "api"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Rule identifier. Must equal the file name without .json (file name must be <id>.json). Deprecated ids must never be reused."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "pattern": "^(?!\\s)(?!.*\\s$)(?!.*\\s{2})(?![-·])(?!.*[-·]$)[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+      "description": "Display name, 1-30 Unicode code points. No control characters, no leading or trailing whitespace, no consecutive whitespace, no leading or trailing '-' or '·', and no emoji/pictographic characters (\\p{Extended_Pictographic}, enforced by scripts/validate.mjs)."
+    },
+    "api": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https?://[^/?#\\s@]+[^\\s]*$",
+      "not": {
+        "pattern": "^https?://[^/?#]*@"
+      },
+      "description": "Collector API URL. Must start with lowercase http:// or https://, have a non-empty host and no userinfo (user:pass@). Path and query are free-form; non-standard paths and ?url= proxy wrappers are stored verbatim. Cross-rule duplicate detection lowercases scheme and host and strips trailing '/'."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Content version. Defaults to 1 when omitted. Must strictly increase whenever the rule content changes and must never decrease."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+      "description": "Optional contributor credit (GitHub username or nickname), 1-40 Unicode code points, non-blank, no control characters. Omit the field instead of writing an empty string."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "guangsu-ziyuan",
+  "name": "光速资源",
+  "api": "https://api.guangsuapi.com/api.php/provide/vod",
+  "version": 1
+}

@@ -1,0 +1,62 @@
+name: 源失效报障
+description: 反馈已收录规则的源失效、搜索 / 详情失败或播放异常
+title: "[源失效] "
+labels:
+  - source-broken
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！本仓库不做自动体检与自动禁用；源失效经确认后由维护者移入 `deprecated/` 下架（`index.json` 的 `deprecated` 会记录下架日期与原因）。
+        请尽量填写规则标识与可复现的现象；若为权利人下架请求，请在「详细描述」中说明权利依据与涉及规则。
+  - type: input
+    id: rule-id
+    attributes:
+      label: 规则标识（id）
+      description: 例如 `360-ziyuan`（不确定时可在应用规则管理中查看，或直接填写源名称）
+      placeholder: example-zy
+    validations:
+      required: true
+  - type: input
+    id: rule-name
+    attributes:
+      label: 源名称（可选）
+      placeholder: 示例资源
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: 主要现象
+      options:
+        - 搜索失败（超时 / 无法连接 / 报错）
+        - 搜索无结果或结果明显缺失
+        - 详情获取失败
+        - 播放地址无法播放
+        - API 返回异常（非 JSON / 非预期结构）
+        - 源站关闭或域名失效
+        - 内容违规或成人内容
+        - 其他（请在详细描述中说明）
+    validations:
+      required: true
+  - type: input
+    id: observed-at
+    attributes:
+      label: 发现 / 核查日期
+      description: 请使用 YYYY-MM-DD 格式（UTC 或本地日期均可，请注明）
+      placeholder: "2026-12-19"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 详细描述
+      description: 复现步骤、报错信息、使用的搜索词、是否仅个别网络环境出现等
+    validations:
+      required: true
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: 已尝试的排查（可选）
+      options:
+        - label: 已切换网络（如 Wi-Fi / 移动数据）后重试
+        - label: 已在应用内对单源重试
+        - label: 已确认其他规则 / 其他源仍可正常搜索

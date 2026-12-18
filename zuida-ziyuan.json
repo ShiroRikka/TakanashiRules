@@ -1,0 +1,6 @@
+{
+  "id": "zuida-ziyuan",
+  "name": "最大资源",
+  "api": "https://api.zuidapi.com/api.php/provide/vod",
+  "version": 1
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ShiroRikka/TakanashiRules/main/schema/deprecated-rule.schema.json",
+  "title": "TakanashiRules deprecated tombstone (v1)",
+  "description": "A tombstone for a retired rule, stored as deprecated/<id>.json. Exactly one JSON object per file.",
+  "$comment": "This schema mirrors scripts/validate.mjs for documentation. scripts/validate.mjs is authoritative, including the \\p{Extended_Pictographic} check on name that cannot be expressed in a portable JSON Schema pattern.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "api", "version", "deprecatedAt"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Rule identifier. Must equal the file name without .json (file name must be <id>.json). Must not exist at the repository root."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "pattern": "^(?!\\s)(?!.*\\s$)(?!.*\\s{2})(?![-·])(?!.*[-·]$)[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+      "description": "Display name of the retired rule, same rules as for active rules."
+    },
+    "api": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https?://[^/?#\\s@]+[^\\s]*$",
+      "not": {
+        "pattern": "^https?://[^/?#]*@"
+      },
+      "description": "API URL of the retired rule, same rules as for active rules."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Content version of the rule at the time it was retired."
+    },
+    "deprecatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Retirement date in UTC, YYYY-MM-DD. Must be a real calendar date."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+      "description": "Optional short reason (1-80 Unicode code points). Omit the field instead of writing an empty string; omitted when empty in index.json."
+    }
+  }
+}

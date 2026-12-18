@@ -1,0 +1,6 @@
+{
+  "id": "jinying-dianbo",
+  "name": "金鹰点播",
+  "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
+  "version": 1
+}
